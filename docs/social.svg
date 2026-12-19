@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1280" viewBox="0 0 2560 1280" font-family="'DejaVu Sans', Verdana, sans-serif">
+  <!-- Canvas 2560x1280. All content stays inside x 130-2490, y 200-1090. Colors match the other MobileDevOps projects. -->
+  <rect width="2560" height="1280" fill="#E3F4FC"/>
+  <rect width="30" height="1280" fill="#007DB5"/>
+
+  <g font-size="112" font-weight="700">
+    <text x="160" y="406" fill="#06304A">Secret</text>
+    <text x="160" y="540" fill="#007DB5">to File</text>
+  </g>
+  <g font-size="48">
+    <text x="160" y="690" fill="#06304A">Use certificates, key stores and other</text>
+    <text x="160" y="752" fill="#06304A">secret files in GitHub Actions.</text>
+    <text x="160" y="836" fill="#4A6B80">Deleted automatically after the job</text>
+  </g>
+  <text x="160" y="971" font-size="36" fill="#4A6B80">github.com/MobileDevOps/secret-to-file-action</text>
+
+  <!-- A lock (secret) becomes a file -->
+  <g transform="translate(1550 205)">
+    <path d="M95 400V300a85 85 0 0 1 170 0V400" fill="none" stroke="#06304A" stroke-width="36"/>
+    <rect x="20" y="385" width="320" height="260" rx="40" fill="#FFC83D"/>
+    <circle cx="180" cy="490" r="32" fill="#06304A"/>
+    <path d="M180 500v65" stroke="#06304A" stroke-width="24" stroke-linecap="round"/>
+    <path d="M380 515h80M425 475l40 40-40 40" fill="none" stroke="#06304A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M540 230H710L820 340V760a40 40 0 0 1-40 40H540a40 40 0 0 1-40-40V270a40 40 0 0 1 40-40Z" fill="#FFFFFF" stroke="#06304A" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M710 230V340H820Z" fill="#009BDB" stroke="#06304A" stroke-width="18" stroke-linejoin="round"/>
+    <g fill="#C5DCE8"><rect x="555" y="410" width="210" height="22" rx="11"/><rect x="555" y="460" width="160" height="22" rx="11"/></g>
+    <circle cx="660" cy="625" r="85" fill="#7AC35A"/>
+    <path d="M620 627l30 30 52-58" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

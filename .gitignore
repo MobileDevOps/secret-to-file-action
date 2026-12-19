@@ -1,2 +1,19 @@
+# Dependencies
 node_modules/
+
+# Testing
+coverage/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs and OS files
+*.log
 .DS_Store
+Thumbs.db

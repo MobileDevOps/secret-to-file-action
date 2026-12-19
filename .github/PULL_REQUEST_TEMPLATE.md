@@ -1,11 +1,18 @@
-Short summary ...
+## Description
 
-### Type of change
+<!-- What does this PR do, and why? -->
 
-- [ ] bug fix
-- [ ] new feature
-- [ ] code style / documentation
+## Type of Change
 
-### What does this implement/fix? Explain your changes.
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Dependency update
+- [ ] Documentation update
 
-...
+## Checklist
+
+- [ ] `npm run all` succeeds
+- [ ] `dist/` is rebuilt and committed
+- [ ] Tests added or updated
+- [ ] `CHANGELOG.md` updated under `[Unreleased]`

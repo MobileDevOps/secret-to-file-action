@@ -1,0 +1,29 @@
+version: 2
+
+# One weekly PR for all ecosystems
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+
+updates:
+  # An update of @actions/core or esbuild changes the bundle: run "npm run build"
+  # and commit dist/ to the pull request, otherwise the CI fails.
+  - package-ecosystem: "npm"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
+    ignore:
+      # Must match the Node.js version of the action runtime
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Update together with the version range that typescript-eslint supports
+      - dependency-name: "typescript"
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"

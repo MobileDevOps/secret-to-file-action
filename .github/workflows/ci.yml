@@ -5,14 +5,21 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run lint
@@ -28,6 +35,7 @@ jobs:
 
   e2e:
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
@@ -49,3 +57,20 @@ jobs:
         run: ./a/b/c/hello-world.sh | grep -q "Hello from secret-to-file-action e2e"
       - name: Verify file-path output
         run: test -f "${{ steps.secret.outputs.file-path }}"
+
+  invalid-input:
+    name: Fails for invalid base64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Secret to File
+        id: secret
+        continue-on-error: true
+        uses: ./
+        with:
+          base64-encoded-secret: "not base64!!"
+          filename: "invalid.txt"
+      - name: Verify that the action failed and created no file
+        env:
+          OUTCOME: ${{ steps.secret.outcome }}
+        run: test "$OUTCOME" = failure && test ! -e invalid.txt

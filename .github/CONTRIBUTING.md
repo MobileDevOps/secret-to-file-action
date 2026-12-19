@@ -1,17 +1,36 @@
-# Contributing
+# Contributing to Secret to File
 
-When contributing to this repository, please first discuss the change you wish to make via issue,
-email, or any other method with the owners of this repository before making a change.
+Thank you for your interest in contributing! Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-Please note we have a code of conduct, please follow it in all your interactions with the project.
+## Development setup
 
-## Pull Request Process
+You need the Node.js version from `.nvmrc`.
 
-1. Ensure any install or build dependencies are removed before the end of the layer when doing a
-   build.
-2. Update the README.md with details of changes to the interface, this includes new environment
-   variables, exposed ports, useful file locations and container parameters.
-3. Increase the version numbers in any examples files and the README.md to the new version that this
-   Pull Request would represent. The versioning scheme we use is [SemVer](http://semver.org/).
-4. You may merge the Pull Request in once you have the sign-off of one other developer, or if you
-   do not have permission to do that, you may request the second reviewer to merge it for you.
+1. Fork and clone the repository
+2. Create a branch: `git checkout -b feat/my-feature`
+3. Install the dependencies: `npm ci`
+4. Run lint, type check, tests and build: `npm run all`
+
+`npm run format` fixes the formatting.
+
+## The `dist` folder
+
+GitHub runs the action from the committed bundles in `dist/`, not from `src/`. After a change in `src/` or a dependency update, run `npm run build` and commit the result. The CI fails if `dist/` is out of date. This also applies to Dependabot pull requests.
+
+## Pull requests
+
+1. Make sure `npm run all` passes
+2. Add your change to `CHANGELOG.md` under `[Unreleased]`
+3. Open a pull request against `main` with a descriptive title
+
+Renaming an input or output, or making a check stricter, is a breaking change. Please open an issue first.
+
+Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages, for example `feat:`, `fix:`, `docs:` or `chore:`.
+
+## Releases
+
+Maintainers create a release like this:
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` to the new version and set the same version in `package.json` and `package-lock.json`
+2. Create a GitHub release with a new tag, for example `v2.1.0`
+3. Move the major tag, so that users of `@v2` get the release: `git tag -f v2 v2.1.0 && git push -f origin v2`

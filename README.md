@@ -1,12 +1,21 @@
-# Secret to File GitHub Action
+![Secret to File: use secret files in your GitHub Actions workflow](docs/social.png)
 
-GitHub doesn't allow storing files as secrets. But files like certificates or 3rd party license files are often needed during the build process.
-And instead of saving it publically in the repository, it should be stored as a secret.
-This action allows storing the content of a file as a base64 secret and writing it to a file during the build process.
+# Secret to File
 
-The content of the file has to be base64 encoded. The created file is deleted automatically at the end of the job.
+[![CI](https://github.com/MobileDevOps/secret-to-file-action/actions/workflows/ci.yml/badge.svg)](https://github.com/MobileDevOps/secret-to-file-action/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MobileDevOps/secret-to-file-action)](https://github.com/MobileDevOps/secret-to-file-action/releases)
+[![License: MIT](https://img.shields.io/github/license/MobileDevOps/secret-to-file-action)](LICENSE)
 
-## Encoding a file
+Builds often need files that don't belong in the repository, such as certificates, key stores or license files. GitHub secrets can only store text, not files. This action solves that: you store the file as a base64 encoded secret, and the action writes it back to a file during the job.
+
+## How it works
+
+1. You encode the file with base64 and save the text as a GitHub secret.
+2. The action decodes the secret and creates the file in your job.
+3. Your build steps use the file.
+4. At the end of the job, the action deletes the file, also if the build failed.
+
+## Encode a file
 
 macOS:
 
@@ -22,11 +31,11 @@ base64 <file> > <file>.base64
 
 ## Usage
 
-Create a secret, e.g. like `FILE_CONTENT` in the screenshot, and add the base64 content of the file as value.
+[Create a secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets), for example `FILE_CONTENT`, and paste the base64 text as its value:
 
-![Create secret](./docs/create-secret.png)
+![Form to create a secret in the GitHub settings](./docs/create-secret.png)
 
-And use the action in your workflow:
+Then use the action in your workflow:
 
 ```yaml
 on: [push]
@@ -38,7 +47,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Secret to File
         id: secret
-        uses: mobiledevops/secret-to-file-action@v2
+        uses: MobileDevOps/secret-to-file-action@v2
         with:
           base64-encoded-secret: ${{ secrets.FILE_CONTENT }}
           filename: "hello-world.sh"
@@ -70,11 +79,16 @@ jobs:
 - The input is validated: empty or invalid base64 fails the step with a clear error instead of writing a broken file.
 - `filename` must resolve to a path inside `working-directory` — values like `../escape.txt` are rejected. The `working-directory` itself is not restricted (absolute paths like `/tmp/build` are fine), since it is chosen explicitly by you.
 
-## Development
+- GitHub limits a secret to 48 KB. Base64 makes a file about a third larger, so the file can have up to about 36 KB.
 
-```bash
-npm install
-npm run all   # lint, typecheck, test, build
-```
+## Update from v1 to v2
 
-The action runs from the committed `dist/` bundle; after changing `src/`, run `npm run build` and commit the result (CI enforces this).
+The inputs are the same, so you only change `@v1` to `@v2`. Two things are stricter in v2: invalid base64 and a `filename` outside of `working-directory` now fail the step. `v1` runs on the outdated Node.js 16 and gets no updates.
+
+## Contributing
+
+Contributions are welcome. Please read the [contributing guide](.github/CONTRIBUTING.md) and the [code of conduct](.github/CODE_OF_CONDUCT.md) first. For help, see [SUPPORT](.github/SUPPORT.md).
+
+## License
+
+[MIT](LICENSE)

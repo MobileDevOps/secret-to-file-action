@@ -1,0 +1,47 @@
+name: Bug Report
+description: The action does not create the file or fails
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never post a real secret here, not even base64 encoded.** Base64 is not encryption."
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happens, and what did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version of the action
+      placeholder: v2
+    validations:
+      required: true
+
+  - type: input
+    id: runner
+    attributes:
+      label: Runner label
+      placeholder: ubuntu-latest
+    validations:
+      required: true
+
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: The job that uses the action, without secrets
+      render: yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      render: shell
