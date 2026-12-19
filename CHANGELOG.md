@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and this proj
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-19
+
 ### Added
 
 - License, Dependabot configuration, issue forms, support and changelog files
@@ -39,6 +41,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and this proj
 
 - Initial release
 
-[Unreleased]: https://github.com/MobileDevOps/secret-to-file-action/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/MobileDevOps/secret-to-file-action/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/MobileDevOps/secret-to-file-action/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/MobileDevOps/secret-to-file-action/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/MobileDevOps/secret-to-file-action/releases/tag/v1.0.0

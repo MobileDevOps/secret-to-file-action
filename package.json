@@ -1,6 +1,6 @@
 {
   "name": "secret-to-file-action",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "This action allows storing the content of a file as a base64 secret and writing it to a file during the build process.",
   "type": "module",
   "private": true,
