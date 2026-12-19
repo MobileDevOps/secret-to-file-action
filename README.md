@@ -3,6 +3,7 @@
 # Secret to File
 
 [![CI](https://github.com/MobileDevOps/secret-to-file-action/actions/workflows/ci.yml/badge.svg)](https://github.com/MobileDevOps/secret-to-file-action/actions/workflows/ci.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/marketplace-secret--to--file-purple?logo=github)](https://github.com/marketplace/actions/secret-to-file)
 [![Release](https://img.shields.io/github/v/release/MobileDevOps/secret-to-file-action)](https://github.com/MobileDevOps/secret-to-file-action/releases)
 [![License: MIT](https://img.shields.io/github/license/MobileDevOps/secret-to-file-action)](LICENSE)
 
